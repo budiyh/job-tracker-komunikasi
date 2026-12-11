@@ -245,6 +245,7 @@
         </div>
         <div class="btn-row" style="margin-top: 0;">
           <button type="button" class="btn-secondary" onclick="exportCSV()">Ekspor CSV</button>
+          <button type="button" class="btn-secondary" onclick="exportJSON()">Ekspor JSON</button>
         </div>
       </div>
       <div style="overflow-x: auto;">
@@ -439,6 +440,20 @@
           </tr>`
         )
         .join("");
+    }
+
+    function exportJSON() {
+      const blob = new Blob([JSON.stringify(applications, null, 2)], {
+        type: "application/json;charset=utf-8;"
+      });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "applications.json";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
     }
 
     function exportCSV() {
