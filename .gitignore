@@ -3,3 +3,5 @@
 output_letters/
 output_emails/
 __pycache__/
+
+pipeline.log
