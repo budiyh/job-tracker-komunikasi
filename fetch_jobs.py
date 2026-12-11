@@ -21,7 +21,6 @@ KEYWORDS = (
 )
 
 FEEDS = [
-    ("WeWorkRemotely_Marketing", "https://weworkremotely.com/categories/remote-marketing-jobs.rss"),
     ("Himalayas_Jobs", "https://himalayas.app/jobs/rss"),
 ]
 
