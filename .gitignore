@@ -1,0 +1,5 @@
+﻿smtp_config.json
+*.bak
+output_letters/
+output_emails/
+__pycache__/

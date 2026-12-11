@@ -1,0 +1,142 @@
+﻿[
+    {
+        "id":  "ps-1796969207994-828",
+        "company":  "PT Bank Rakyat Indonesia (Persero) Tbk",
+        "role":  "Corporate Communication Officer",
+        "location":  "Jakarta Pusat",
+        "platform":  "SMTP Email (recruitment@corp.bri.co.id)",
+        "status":  "Applied",
+        "dateApplied":  "2026-12-11",
+        "notes":  "Terkirim otomatis via SMTP ke recruitment@corp.bri.co.id"
+    },
+    {
+        "id":  "ps-1796969175603-821",
+        "company":  "PT GoTo Gojek Tokopedia Tbk",
+        "role":  "Public Policy \u0026 Communications Lead",
+        "location":  "Jakarta Selatan",
+        "platform":  "SMTP Email (careers@gotocompany.com)",
+        "status":  "Applied",
+        "dateApplied":  "2026-12-11",
+        "notes":  "Terkirim otomatis via SMTP ke careers@gotocompany.com"
+    },
+    {
+        "id":  "ps-1796969142595-814",
+        "company":  "PT XL Axiata Tbk",
+        "role":  "Corporate Communications Specialist",
+        "location":  "Jakarta Selatan",
+        "platform":  "SMTP Email (recruitment@xl.co.id)",
+        "status":  "Applied",
+        "dateApplied":  "2026-12-11",
+        "notes":  "Terkirim otomatis via SMTP ke recruitment@xl.co.id"
+    },
+    {
+        "id":  "ps-1796969111252-368",
+        "company":  "PT Indosat Tbk",
+        "role":  "Internal Communication Manager",
+        "location":  "Jakarta Pusat",
+        "platform":  "SMTP Email (recruitment@ioh.co.id)",
+        "status":  "Applied",
+        "dateApplied":  "2026-12-11",
+        "notes":  "Terkirim otomatis via SMTP ke recruitment@ioh.co.id"
+    },
+    {
+        "id":  "ps-1796969078940-189",
+        "company":  "PT Bank Mandiri (Persero) Tbk",
+        "role":  "Public Relations Officer",
+        "location":  "Jakarta Selatan",
+        "platform":  "SMTP Email (mandiricareer@bankmandiri.co.id)",
+        "status":  "Applied",
+        "dateApplied":  "2026-12-11",
+        "notes":  "Terkirim otomatis via SMTP ke mandiricareer@bankmandiri.co.id"
+    },
+    {
+        "id":  "ps-1796969046629-608",
+        "company":  "PT Telkom Indonesia (Persero) Tbk",
+        "role":  "Corporate Communication Specialist",
+        "location":  "Jakarta Selatan",
+        "platform":  "SMTP Email (recruitment@telkom.co.id)",
+        "status":  "Applied",
+        "dateApplied":  "2026-12-11",
+        "notes":  "Terkirim otomatis via SMTP ke recruitment@telkom.co.id"
+    },
+    {
+        "id":  "ps-1796866387603-872",
+        "company":  "PT Bank Rakyat Indonesia (Persero) Tbk",
+        "role":  "Corporate Communication Officer",
+        "location":  "Jakarta Pusat",
+        "platform":  "JobStreet",
+        "status":  "Applied",
+        "dateApplied":  "2026-12-10",
+        "notes":  "Batch: Surat \u0026 Draf Email dibuat"
+    },
+    {
+        "id":  "ps-1796866387478-891",
+        "company":  "PT GoTo Gojek Tokopedia Tbk",
+        "role":  "Public Policy \u0026 Communications Lead",
+        "location":  "Jakarta Selatan",
+        "platform":  "LinkedIn",
+        "status":  "Applied",
+        "dateApplied":  "2026-12-10",
+        "notes":  "Batch: Surat \u0026 Draf Email dibuat"
+    },
+    {
+        "id":  "ps-1796866324152-811",
+        "company":  "PT XL Axiata Tbk",
+        "role":  "Corporate Communications Specialist",
+        "location":  "Jakarta Selatan",
+        "platform":  "LinkedIn",
+        "status":  "Applied",
+        "dateApplied":  "2026-12-10",
+        "notes":  "Batch: Surat \u0026 Draf Email dibuat"
+    },
+    {
+        "id":  "ps-1796862317359-915",
+        "company":  "PT Indosat Tbk",
+        "role":  "Internal Communication Manager",
+        "location":  "Jakarta Pusat",
+        "platform":  "Glints",
+        "status":  "Applied",
+        "dateApplied":  "2026-12-10",
+        "notes":  "Batch CSV: Surat_Lamaran_PT Indosat Tbk.txt"
+    },
+    {
+        "id":  "ps-1796862316113-979",
+        "company":  "PT Bank Mandiri (Persero) Tbk",
+        "role":  "Public Relations Officer",
+        "location":  "Jakarta Selatan",
+        "platform":  "JobStreet",
+        "status":  "Applied",
+        "dateApplied":  "2026-12-10",
+        "notes":  "Batch CSV: Surat_Lamaran_PT Bank Mandiri (Persero) Tbk.txt"
+    },
+    {
+        "id":  "ps-1796862312805-854",
+        "company":  "PT Telkom Indonesia (Persero) Tbk",
+        "role":  "Corporate Communication Specialist",
+        "location":  "Jakarta Selatan",
+        "platform":  "LinkedIn",
+        "status":  "Applied",
+        "dateApplied":  "2026-12-10",
+        "notes":  "Batch CSV: Surat_Lamaran_PT Telkom Indonesia (Persero) Tbk.txt"
+    },
+    {
+        "id":  "ps-1796861347435",
+        "company":  "Nama Perusahaan Target",
+        "role":  "Corporate Communication Specialist",
+        "location":  "Jakarta",
+        "platform":  "LinkedIn",
+        "status":  "Applied",
+        "dateApplied":  "2026-12-10",
+        "notes":  ""
+    },
+    {
+        "id":  "seed-1",
+        "company":  "Contoh Perusahaan Telematika",
+        "role":  "Corporate Communication Specialist",
+        "location":  "Jakarta Selatan",
+        "platform":  "LinkedIn",
+        "status":  "Applied",
+        "dateApplied":  "2026-12-09",
+        "notes":  "Menyesuaikan fokus Komunikasi Korporat (M.I.Kom.) dan pengalaman MASTEL."
+    }
+]

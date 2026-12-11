@@ -1,0 +1,498 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Job Monitor — Budi Yuniharto, S.I.Kom., M.I.Kom.</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --ink: #17202a;
+      --muted: #5d6d7e;
+      --primary: #1f3a60;
+      --primary-ink: #ffffff;
+      --border: #dce3ec;
+      --accent: #e8eef5;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Calibri, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+    .container {
+      max-width: 1180px;
+      margin: 24px auto;
+      padding: 0 16px;
+    }
+    header {
+      background: var(--primary);
+      color: var(--primary-ink);
+      padding: 20px 24px;
+      border-radius: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    header h1 { margin: 0; font-size: 1.35rem; }
+    header p { margin: 4px 0 0; font-size: 0.9rem; opacity: 0.9; }
+    .quick-links { display: flex; flex-wrap: wrap; gap: 8px; }
+    .quick-links a {
+      background: rgba(255,255,255,0.14);
+      color: #fff;
+      text-decoration: none;
+      padding: 7px 12px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      border: 1px solid rgba(255,255,255,0.25);
+    }
+    .quick-links a:hover { background: rgba(255,255,255,0.24); }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+      margin: 16px 0;
+    }
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+    }
+    .stat-card .label { font-size: 0.8rem; color: var(--muted); }
+    .stat-card .val { font-size: 1.5rem; font-weight: 700; color: var(--primary); margin-top: 2px; }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 900px) { .grid-2 { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+    }
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 1.05rem;
+      color: var(--primary);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+    @media (max-width: 600px) { .form-row { grid-template-columns: 1fr; } }
+    label { display: block; font-size: 0.82rem; font-weight: 600; margin-bottom: 4px; color: var(--muted); }
+    input, select, textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+    textarea.letter-box {
+      min-height: 245px;
+      font-size: 0.86rem;
+      background: #fafbfd;
+      line-height: 1.45;
+    }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 6px;
+      padding: 8px 14px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-secondary { background: var(--accent); color: var(--primary); border: 1px solid var(--border); }
+    .btn-danger { background: #fdecec; color: #b02a37; }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .toolbar .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td {
+      text-align: left;
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+    th { background: #f8fafc; color: var(--muted); font-size: 0.8rem; text-transform: uppercase; }
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      background: var(--primary);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Monitor Lamaran Kerja — Budi Yuniharto, S.I.Kom., M.I.Kom.</h1>
+        <p>Fokus: Corporate Communication, Public Relations, Media Relations, Editorial &amp; Content Strategy (Depok / Jakarta)</p>
+      </div>
+      <div class="quick-links">
+        <a href="https://www.linkedin.com/jobs/search/?keywords=Corporate%20Communication%20Public%20Relations&location=Jakarta" target="_blank" rel="noopener">LinkedIn Jobs</a>
+        <a href="https://id.jobstreet.com/id/Corporate-Communication-jobs/in-Jakarta-Raya" target="_blank" rel="noopener">JobStreet</a>
+        <a href="https://glints.com/id/opportunities/jobs/explore?keyword=Corporate%20Communication&locationName=Jakarta" target="_blank" rel="noopener">Glints</a>
+      </div>
+    </header>
+
+    <section class="stats" id="stats"></section>
+
+    <div class="grid-2">
+      <section class="card">
+        <h2>Catat Lamaran Baru</h2>
+        <form id="appForm">
+          <div class="form-row">
+            <div>
+              <label for="company">Nama Perusahaan / Instansi *</label>
+              <input id="company" type="text" required placeholder="Contoh: PT Telkom Indonesia" oninput="syncCoverLetter()" />
+            </div>
+            <div>
+              <label for="role">Posisi yang Dilamar *</label>
+              <input id="role" type="text" required value="Corporate Communication Specialist" oninput="syncCoverLetter()" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div>
+              <label for="location">Lokasi / Kota</label>
+              <input id="location" type="text" value="Jakarta" oninput="syncCoverLetter()" />
+            </div>
+            <div>
+              <label for="platform">Platform Sumber</label>
+              <select id="platform">
+                <option value="LinkedIn">LinkedIn</option>
+                <option value="JobStreet">JobStreet</option>
+                <option value="Glints">Glints</option>
+                <option value="Website Resmi">Website Resmi</option>
+                <option value="Rujukan / Jejaring">Rujukan / Jejaring</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div>
+              <label for="status">Status Lamaran</label>
+              <select id="status">
+                <option value="Applied">Applied</option>
+                <option value="Interview">Interview</option>
+                <option value="Offer">Offer</option>
+                <option value="Ditolak">Ditolak</option>
+              </select>
+            </div>
+            <div>
+              <label for="dateApplied">Tanggal Lamaran</label>
+              <input id="dateApplied" type="date" />
+            </div>
+          </div>
+          <div>
+            <label for="notes">Catatan Tambahan</label>
+            <input id="notes" type="text" placeholder="Contoh: Kirim portofolio Sindo Weekly & MASTEL" />
+          </div>
+          <div class="btn-row">
+            <button type="submit" class="btn-primary">Simpan ke Tracker</button>
+            <button type="button" class="btn-secondary" onclick="resetForm()">Bersihkan Form</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>Generator Surat Lamaran Otomatis</h2>
+        <label for="coverLetter">Draf Surat Lamaran (Menyesuaikan Perusahaan &amp; Posisi)</label>
+        <textarea id="coverLetter" class="letter-box"></textarea>
+        <div class="btn-row">
+          <button type="button" class="btn-primary" onclick="copyLetter()">Salin Surat Lamaran</button>
+          <button type="button" class="btn-secondary" onclick="syncCoverLetter()">Segarkan Draf</button>
+        </div>
+      </section>
+    </div>
+
+    <section class="card">
+      <h2>Daftar Lamaran Tersimpan</h2>
+      <div class="toolbar">
+        <div class="filters">
+          <input id="searchInput" type="text" placeholder="Cari perusahaan atau posisi..." oninput="renderTable()" style="width: 240px;" />
+          <select id="statusFilter" onchange="renderTable()" style="width: 160px;">
+            <option value="ALL">Semua Status</option>
+            <option value="Applied">Applied</option>
+            <option value="Interview">Interview</option>
+            <option value="Offer">Offer</option>
+            <option value="Ditolak">Ditolak</option>
+          </select>
+        </div>
+        <div class="btn-row" style="margin-top: 0;">
+          <button type="button" class="btn-secondary" onclick="exportCSV()">Ekspor CSV</button>
+        </div>
+      </div>
+      <div style="overflow-x: auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Tanggal</th>
+              <th>Perusahaan</th>
+              <th>Posisi</th>
+              <th>Platform</th>
+              <th>Status</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const STORAGE_KEY = "budi_yuniharto_job_tracker_v1";
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 2200);
+    }
+
+    function buildLetterText(company, role, location) {
+      const comp = (company || "[Nama Perusahaan]").trim();
+      const pos = (role || "[Posisi yang Dilamar]").trim();
+      const loc = (location || "Jakarta").trim();
+      return [
+        "Kepada Yth.",
+        "Tim Human Resources Development (HRD)",
+        comp,
+        "di " + loc,
+        "",
+        "Dengan hormat,",
+        "",
+        "Saya yang bertanda tangan di bawah ini:",
+        "Nama                 : Budi Yuniharto, S.I.Kom., M.I.Kom.",
+        "Pendidikan Terakhir  : S2 Ilmu Komunikasi (Komunikasi Korporat) – Universitas Paramadina",
+        "Domisili             : Depok, Jawa Barat",
+        "Telepon / E-mail     : +62 851-5535-3836 | budiyuniharto@gmail.com",
+        "",
+        "Dengan ini mengajukan lamaran untuk posisi " + pos + " di " + comp + ".",
+        "",
+        "Berbekal gelar S.I.Kom. (Jurnalistik) dan M.I.Kom. (Komunikasi Korporat) serta pengalaman lebih dari 10 tahun di bidang komunikasi internal/eksternal, media relations, dan manajemen redaksi, saya terbiasa mengelola komunikasi strategis, menyusun materi publikasi dan siaran pers, serta berkoordinasi dengan pemangku kepentingan maupun narasumber tingkat nasional.",
+        "",
+        "Saat ini saya aktif sebagai Staf Komunikasi Internal & Eksternal di Masyarakat Telematika Indonesia (MASTEL) dan Redaktur Pelaksana di Bicaraberita.com, setelah sebelumnya berkarier sebagai redaktur dan reporter di Jagadtani.com, GenPI.co, dan Majalah Sindo Weekly (dengan capaian peningkatan trafik daring hingga 100% serta liputan ekonomi makro dan wawancara tokoh nasional).",
+        "",
+        "Bersama surat ini saya lampirkan CV yang telah disesuaikan untuk posisi tersebut. Saya berharap dapat berdiskusi lebih lanjut mengenai kontribusi yang dapat saya berikan bagi " + comp + ".",
+        "",
+        "Hormat saya,",
+        "Budi Yuniharto, S.I.Kom., M.I.Kom."
+      ].join("\n");
+    }
+
+    function syncCoverLetter() {
+      const company = document.getElementById("company").value;
+      const role = document.getElementById("role").value;
+      const location = document.getElementById("location").value;
+      document.getElementById("coverLetter").value = buildLetterText(company, role, location);
+    }
+
+    function copyLetter() {
+      const text = document.getElementById("coverLetter").value;
+      navigator.clipboard.writeText(text).then(() => showToast("Surat lamaran disalin ke clipboard."));
+    }
+
+    async function loadApplications() {
+      let localList = [];
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed)) localList = parsed;
+        }
+      } catch (_) {}
+
+      try {
+        const res = await fetch("./applications.json?t=" + Date.now(), { cache: "no-store" });
+        if (res.ok) {
+          const fileData = await res.json();
+          if (Array.isArray(fileData)) {
+            const seenIds = new Set(fileData.map((item) => item && item.id).filter(Boolean));
+            const extras = localList.filter((item) => {
+              if (!item) return false;
+              if (item.id && seenIds.has(item.id)) return false;
+              return true;
+            });
+            const merged = [...fileData, ...extras];
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
+            return merged;
+          }
+        }
+      } catch (_) {}
+
+      return localList;
+    }
+
+    function saveApplications(list) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    }
+
+    let applications = [];
+
+    function renderStats() {
+      const total = applications.length;
+      const count = (s) => applications.filter((x) => x.status === s).length;
+      const cards = [
+        { label: "Total Lamaran", val: total },
+        { label: "Applied", val: count("Applied") },
+        { label: "Interview", val: count("Interview") },
+        { label: "Offer", val: count("Offer") },
+        { label: "Ditolak", val: count("Ditolak") }
+      ];
+      document.getElementById("stats").innerHTML = cards
+        .map((c) => `<div class="stat-card"><div class="label">${c.label}</div><div class="val">${c.val}</div></div>`)
+        .join("");
+    }
+
+    function updateStatus(id, newStatus) {
+      applications = applications.map((item) => (item.id === id ? { ...item, status: newStatus } : item));
+      saveApplications(applications);
+      renderStats();
+      renderTable();
+      showToast("Status lamaran diperbarui.");
+    }
+
+    function deleteApp(id) {
+      applications = applications.filter((item) => item.id !== id);
+      saveApplications(applications);
+      renderStats();
+      renderTable();
+      showToast("Data lamaran dihapus.");
+    }
+
+    function fillLetterFromRow(id) {
+      const item = applications.find((x) => x.id === id);
+      if (!item) return;
+      document.getElementById("company").value = item.company;
+      document.getElementById("role").value = item.role;
+      document.getElementById("location").value = item.location || "Jakarta";
+      syncCoverLetter();
+      showToast("Surat lamaran disesuaikan untuk " + item.company);
+    }
+
+    function renderTable() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const st = document.getElementById("statusFilter").value;
+      const filtered = applications.filter((item) => {
+        const matchStatus = st === "ALL" || item.status === st;
+        const matchQuery =
+          !q ||
+          item.company.toLowerCase().includes(q) ||
+          item.role.toLowerCase().includes(q) ||
+          (item.platform || "").toLowerCase().includes(q);
+        return matchStatus && matchQuery;
+      });
+
+      const tbody = document.getElementById("tableBody");
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:#5d6d7e;">Belum ada data lamaran yang cocok.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered
+        .map(
+          (item) => `
+          <tr>
+            <td>${item.dateApplied || "-"}</td>
+            <td><strong>${item.company}</strong><br><span style="color:#5d6d7e;font-size:0.8rem;">${item.location || ""}</span></td>
+            <td>${item.role}<br><span style="color:#5d6d7e;font-size:0.8rem;">${item.notes || ""}</span></td>
+            <td>${item.platform || "-"}</td>
+            <td>
+              <select onchange="updateStatus('${item.id}', this.value)">
+                ${["Applied", "Interview", "Offer", "Ditolak"]
+                  .map((s) => `<option value="${s}" ${item.status === s ? "selected" : ""}>${s}</option>`)
+                  .join("")}
+              </select>
+            </td>
+            <td>
+              <button type="button" class="btn-secondary" onclick="fillLetterFromRow('${item.id}')">Surat</button>
+              <button type="button" class="btn-danger" onclick="deleteApp('${item.id}')">Hapus</button>
+            </td>
+          </tr>`
+        )
+        .join("");
+    }
+
+    function exportCSV() {
+      const headers = ["Tanggal", "Perusahaan", "Posisi", "Lokasi", "Platform", "Status", "Catatan"];
+      const rows = applications.map((a) =>
+        [a.dateApplied, a.company, a.role, a.location, a.platform, a.status, a.notes]
+          .map((v) => `"${String(v || "").replace(/"/g, '""')}"`)
+          .join(",")
+      );
+      const csv = [headers.join(","), ...rows].join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "lamaran_budi_yuniharto.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("File CSV berhasil diunduh.");
+    }
+
+    function resetForm() {
+      document.getElementById("appForm").reset();
+      document.getElementById("role").value = "Corporate Communication Specialist";
+      document.getElementById("location").value = "Jakarta";
+      document.getElementById("dateApplied").value = new Date().toISOString().slice(0, 10);
+      syncCoverLetter();
+    }
+
+    document.getElementById("appForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const entry = {
+        id: "app-" + Date.now(),
+        company: document.getElementById("company").value.trim(),
+        role: document.getElementById("role").value.trim(),
+        location: document.getElementById("location").value.trim(),
+        platform: document.getElementById("platform").value,
+        status: document.getElementById("status").value,
+        dateApplied: document.getElementById("dateApplied").value || new Date().toISOString().slice(0, 10),
+        notes: document.getElementById("notes").value.trim()
+      };
+      applications.unshift(entry);
+      saveApplications(applications);
+      renderStats();
+      renderTable();
+      showToast("Lamaran " + entry.company + " tersimpan.");
+    });
+
+    (async function init() {
+      document.getElementById("dateApplied").value = new Date().toISOString().slice(0, 10);
+      applications = await loadApplications();
+      syncCoverLetter();
+      renderStats();
+      renderTable();
+    })();
+  </script>
+</body>
+</html>
