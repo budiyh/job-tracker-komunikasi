@@ -16,8 +16,8 @@ KEYWORDS = (
     "humas",
     "editorial",
     "content strategist",
-    "communications",
-    "pr ",
+    "brand communication",
+    "external relations",
 )
 
 FEEDS = [
@@ -53,6 +53,18 @@ def ensure_csv_header(path):
         writer.writerow(header)
     return header
 
+def split_company_role(title):
+    if ":" in title:
+        left, right = [part.strip() for part in title.split(":", 1)]
+        return left, right
+    if " at " in title:
+        left, right = [part.strip() for part in title.rsplit(" at ", 1)]
+        return right, left
+    if " - " in title:
+        left, right = [part.strip() for part in title.split(" - ", 1)]
+        return left, right
+    return "Perusahaan Target (RSS)", title
+
 def fetch_url_with_redirects(url, timeout=10, max_redirects=5):
     opener = urllib.request.build_opener(urllib.request.HTTPRedirectHandler())
     current_url = url
@@ -87,12 +99,7 @@ def fetch_rss_items(platform, url):
         combined = f"{title} {desc}".lower()
         if not any(kw in combined for kw in KEYWORDS):
             continue
-        if ":" in title:
-            company, role = [part.strip() for part in title.split(":", 1)]
-        elif " at " in title:
-            role, company = [part.strip() for part in title.rsplit(" at ", 1)]
-        else:
-            company, role = "Perusahaan Target (RSS)", title
+        company, role = split_company_role(title)
         emails = [e for e in EMAIL_RE.findall(desc) if not e.lower().endswith((".png", ".jpg", ".gif"))]
         email = emails[0] if emails else ""
         items.append({
